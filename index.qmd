@@ -4,8 +4,5 @@ title: "index"
 
 ## Quarto
 
-Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
+This Quarto book contains the answers and code relating to the 5 Questions of the parallel computing prac
 
-```{r}
-1 + 1
-```

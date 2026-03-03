@@ -1,5 +1,17 @@
 project:
-  title: "index"
+  type: book
+  output-dir: docs
+
+book:
+  title: "Assignment 2: Parallel Computing Practical"
+  author: "Hayden Lakey"
+  chapters:
+    - index.qmd
+    - Parallel Computing Practical.qmd
+
+format:
+  html:
+    theme: cosmo
 
 
 

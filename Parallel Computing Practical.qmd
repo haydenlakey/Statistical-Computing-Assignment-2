@@ -7,20 +7,18 @@ format: html
 ```{r}
 library(foreach)
 
-aFunction <- function(x) {
-  Sys.sleep(1)
-  x = rexp(1000,1)
-  Meanu = mean(x)
-  sdu = sd(x)
-  varu = (sdu)^2
+aFunction <- function() {
+  x <- rexp(1000, rate = 1)
   
-  results <- rbind(Meanu, varu)
-  return(results)
-}  
+  Meanu <- mean(x)
+  varu  <- var(x)
+  
+  c(Mean = Meanu, Variance = varu)
+}
 
 system.time({
-  result <- foreach(i = 1:100, .combine = c) %do% {
-    aFunction(i)
+  result <- foreach(i = 1:100, .combine = rbind) %do% {
+    aFunction()
   }
 })
 
@@ -46,6 +44,8 @@ system.time({
   result1 <- Boot1(galaxies, 1000)
 })
 
+print(result1)
+
 #Parallel
 
 cl <- makeCluster(3)
@@ -59,6 +59,8 @@ system.time({
 })
 
 stopCluster(cl)
+
+print(result2)
 
 #Parallel Chunk-ed
 
@@ -77,6 +79,8 @@ system.time({
 })
 
 stopCluster(cl)
+
+print(result3)
 ```
 
 ## Question 3
@@ -160,5 +164,8 @@ set.seed(1243)
 system.time(
   resultrep <- replicate(3, max(rnorm(5)))
 )
+
+print(resultrep)
 ```
+
 
